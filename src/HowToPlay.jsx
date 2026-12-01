@@ -36,7 +36,7 @@ const STEPS = [
   ["Get paid and cash out", [
     <>If you win, your prize goes <b>straight to your wallet</b> in USDC, with nothing to claim. Check <a href="/PastDraws">Past Draws</a>.</>,
     <><b>To cash out:</b> on your exchange, tap <b>Deposit</b>, pick <b>USDC on Solana</b> and copy the address. <b>Send a small test first</b>, then the rest, then sell and withdraw to your bank.</>,
-    <><b>Address poisoning:</b> copy the deposit address fresh, never from your history, and check the first and last 6 characters.</>,
+    <><b>Address poisoning:</b> copy the deposit address fresh, never from your history, and save the correct one to your wallet’s <b>address book</b>.</>,
     <>Prize winnings may be taxable where you live.</>,
   ]],
 ];
