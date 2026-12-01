@@ -12,10 +12,11 @@ const STEPS = [
     <>Write your <b>recovery phrase</b> (12 or 24 words) on paper and keep it somewhere safe.</>,
   ], <>Never share your recovery phrase. Anyone who has it can take everything. 1-Earth will never ask for it.</>],
   ["Add USDC and SOL", [
-    <>You need <b>10 USDC per entry</b> (up to 100 per draw) and a little <b>SOL</b>, about $1 worth, for network fees.</>,
-    <><b>In your wallet:</b> tap <b>Buy</b>, choose <b>USDC (Solana)</b> and pay by card or bank. Buy SOL the same way.</>,
-    <><b>Or from an exchange:</b> withdraw USDC and SOL to your wallet’s Solana address. Send a small test first.</>,
-    <><b>Fees vary:</b> some apps and exchanges charge to buy or send USDC. Paying by bank transfer is usually cheapest, but the funds may be held for a few days before you can send them.</>,
+    <>You need <b>10 USDC per entry</b> (up to 100 per draw) and about <b>$1 of SOL</b> for network fees.</>,
+    <><b>In your wallet:</b> tap <b>Buy</b>, choose <b>USDC (Solana)</b> and SOL, and pay by card or bank.</>,
+    <><b>Or from an exchange:</b> withdraw both to your wallet’s Solana address. Send a small test first.</>,
+    <><b>Fees vary:</b> bank transfer is usually cheapest, but funds may be held for a few days.</>,
+    <><b>Address poisoning:</b> copy your address from your wallet’s <b>Receive</b> screen, never from past transactions.</>,
   ], <>Always pick the <b>Solana</b> network. Sending on another network can lose the money for good.</>],
   ["Connect", [
     <>Go to <b>1-earth.io</b>. Type it yourself or use a bookmark, never a link from a message.</>,
@@ -33,9 +34,10 @@ const STEPS = [
     <>Entries close before the draw. Anything minted after goes into next week’s.</>,
   ]],
   ["Get paid and cash out", [
-    <>If you win, your prize is sent <b>straight to your wallet</b> in USDC. There’s nothing to claim. Check results on <a href="/PastDraws">Past Draws</a>.</>,
-    <><b>To cash out:</b> on your exchange, tap <b>Deposit</b>, pick <b>USDC on Solana</b> and copy the address. Send your USDC there, then sell and withdraw to your bank.</>,
-    <>Prize winnings may be taxable where you live. Keep a record of what you win.</>,
+    <>If you win, your prize goes <b>straight to your wallet</b> in USDC, with nothing to claim. Check <a href="/PastDraws">Past Draws</a>.</>,
+    <><b>To cash out:</b> on your exchange, tap <b>Deposit</b>, pick <b>USDC on Solana</b> and copy the address. <b>Send a small test first</b>, then the rest, then sell and withdraw to your bank.</>,
+    <><b>Address poisoning:</b> copy the deposit address fresh, never from your history, and check the first and last 6 characters.</>,
+    <>Prize winnings may be taxable where you live.</>,
   ]],
 ];
 
@@ -48,7 +50,7 @@ const HABITS = [
 ];
 const SAFETY = [
   ["Protect your wallet", ["Keep your recovery phrase on paper, offline. No screenshots, notes apps, email or cloud.", "Lock your wallet with a strong password and your phone’s Face ID or fingerprint.", "Holding a lot? Use a hardware wallet for savings and a separate wallet for playing.", "Keep your phone, browser and wallet app up to date."]],
-  ["Spot a scam", ["Look-alike websites with small spelling changes, like 1-earth.co or one-earth.io.", "Anyone offering to “help”, “verify” or “unlock” your wallet. Real support never asks for your phrase.", "Surprise tokens or NFTs with a link to “claim”. Ignore them and never open the link.", "Promises of guaranteed wins, insider tips or doubled money."]],
+  ["Spot a scam", ["Look-alike websites with small spelling changes, like 1-earth.co or one-earth.io.", "Anyone offering to “help”, “verify” or “unlock” your wallet. Real support never asks for your phrase.", "Surprise tokens or NFTs with a link to “claim”. Ignore them and never open the link.", "Address poisoning: tiny transfers from addresses that look like ones you’ve used. Never copy an address from your history; check every character before you send.", "Promises of guaranteed wins, insider tips or doubled money."]],
   ["If something goes wrong", ["Think your phrase was exposed? Create a new wallet right away and move everything into it.", "Approved something you don’t recognize? Use your wallet’s revoke or security settings to remove access.", "Blockchain transfers can’t be reversed, so check before you send.", "Need help? Use the Support page on 1-earth.io only."]],
 ];
 
