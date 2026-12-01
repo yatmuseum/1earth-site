@@ -242,9 +242,7 @@ export default function MintCard() {
         <div>
           <span className="mint__label">Entries</span>
           <p className="mint__rule">
-            Max 10 per wallet until Dec 3,
-            <br />
-            50 thereafter
+            Max 50 per wallet
           </p>
         </div>
         <div className="stepper">

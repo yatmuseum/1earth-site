@@ -11,8 +11,7 @@ export const MINT = {
   drawingLabel: "December 11th @ 11:11 AM EST",
   // Per-wallet limits by phase, counted from the moment the mint opens.
   phases: [
-    { hours: 528, max: 10 },  // until Dec 3 @ 11:11 AM EST
-    { hours: Infinity, max: 50 },
+    { hours: Infinity, max: 50 }, // max 50 per wallet
   ],
   // Stays false until the mint program is built, tested and audited.
   // While false, the buy button can never send a transaction.

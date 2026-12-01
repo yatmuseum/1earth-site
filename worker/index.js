@@ -17,9 +17,7 @@ function opensAtMs(env) {
 }
 
 function phaseMax(env, now = Date.now()) {
-  const hours = (now - opensAtMs(env)) / 36e5;
-  if (hours < 528) return 10;  // until Dec 3 @ 11:11 AM EST: max 10 per wallet
-  return 50;                   // after that: max 50 per wallet
+  return 50; // max 50 Gold Frames per wallet for the whole mint
 }
 
 function blocked(env, request) {
