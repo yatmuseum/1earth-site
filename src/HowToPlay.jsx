@@ -12,7 +12,7 @@ const STEPS = [
     <>Write your <b>recovery phrase</b> (12 or 24 words) on paper and keep it somewhere safe.</>,
   ], <>Never share your recovery phrase. Anyone who has it can take everything. 1-Earth will never ask for it.</>],
   ["Add USDC and SOL", [
-    <>You need <b>10 USDC per entry</b> (up to 100 per draw) and about <b>$1 of SOL</b> for network fees.</>,
+    <>You need <b>10 USDC per entry</b> (up to 100 per draw) and about <b>$1 of SOL</b> for network fees (about 1¢ per entry, so it lasts ~100 draws).</>,
     <><b>In your wallet:</b> tap <b>Buy</b>, choose <b>USDC (Solana)</b> and SOL, and pay by card or bank.</>,
     <><b>Or from an exchange:</b> withdraw both to your wallet’s Solana address. Send a small test first.</>,
     <><b>Fees vary:</b> bank transfer is usually cheapest, but funds may be held for a few days.</>,
