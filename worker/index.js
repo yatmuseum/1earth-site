@@ -195,9 +195,9 @@ const RPC_ALLOWED = new Set([
   "sendTransaction", "getSignatureStatuses", "getBlockHeight", "getLatestBlockhash",
 ]);
 
-// XP shown on the site: 25,000 XP per Gold Frame held by the wallet. Read-only; it only counts
+// XP shown on the site: 20,000 XP per Gold Frame held by the wallet. Read-only; it only counts
 // the wallet's Gold Frames in the collection (cached ~20 s by ownedBy). XP has no cash value.
-const XP_PER_FRAME = 25000;
+const XP_PER_FRAME = 20000;
 async function xpFor(request, env) {
   const owner = new URL(request.url).searchParams.get("owner") || "";
   try { new PublicKey(owner); } catch { return json({ error: "Invalid wallet address" }, 400); }
