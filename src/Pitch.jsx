@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 const PDF = "/api/pitch/deck.pdf";
+const VIEW = `${PDF}#zoom=125`; // open at 125%
 
 export default function Pitch() {
   const [state, setState] = useState("checking"); // checking | locked | open | unavailable
@@ -14,7 +15,7 @@ export default function Pitch() {
     document.title = "1-Earth";
     fetch("/api/pitch/status", { credentials: "same-origin" })
       .then((r) => (r.status === 503 ? { unavailable: true } : r.json()))
-      .then((d) => setState(d.unavailable ? "unavailable" : d.unlocked ? "open" : "locked"))
+      .then((d) => { if (d.unlocked) { setState("open"); window.location.replace(VIEW); } else setState(d.unavailable ? "unavailable" : "locked"); })
       .catch(() => setState("locked"));
   }, []);
 
@@ -29,7 +30,7 @@ export default function Pitch() {
         body: JSON.stringify({ code: code.trim() }),
       });
       const d = await r.json().catch(() => ({}));
-      if (r.ok && d.unlocked) setState("open");
+      if (r.ok && d.unlocked) { setState("open"); window.location.assign(VIEW); return; }
       else setErr(d.error || "That passcode isn't right.");
     } catch { setErr("Something went wrong. Please try again."); }
     setBusy(false);
@@ -45,10 +46,10 @@ export default function Pitch() {
         <main className="pi-main pi-open">
           <div className="pi-head">
             <h1 className="rp-grad">Pitch Deck</h1>
-            <a className="rp-btn pi-btn" href={PDF} target="_blank" rel="noopener noreferrer">Open full screen</a>
+            <a className="rp-btn pi-btn" href={VIEW} target="_blank" rel="noopener noreferrer">Open full screen</a>
           </div>
-          <iframe className="pi-frame" src={`${PDF}#view=Fit`} title="1-Earth pitch deck" />
-          <a className="pi-mobile" href={PDF} target="_blank" rel="noopener noreferrer">Tap to open the pitch deck (PDF)</a>
+          <iframe className="pi-frame" src={VIEW} title="1-Earth pitch deck" />
+          <a className="pi-mobile" href={VIEW} target="_blank" rel="noopener noreferrer">Tap to open the pitch deck (PDF)</a>
         </main>
       ) : (
         <main className="pi-main">
