@@ -1,5 +1,6 @@
 ﻿// 1-Earth server code (runs on Cloudflare).
 // /api/... requests are handled here; everything else is the website.
+import { pitchApi, pitchPage } from "./pitch.js";
 import { PublicKey } from "@solana/web3.js";
 import { MintGate } from "./gate.js";
 import { BusyError, buildMintTransactions, expectedFor, latestBlockhash, mintedSoFar, minterSecret, ownedBy, entriesOf, usdcBalance, rpcUrl } from "./solana.js";
@@ -248,6 +249,7 @@ export default {
       if (url.pathname === "/api/rpc") return await rpcRelay(request, env);
       if (url.pathname === "/api/cosign") return await cosign(request, env);
       if (url.pathname === "/api/next") return await nextTx(request, env);
+      if (url.pathname.startsWith("/api/pitch/")) return await pitchApi(request, env, url);
       if (url.pathname.startsWith("/api/")) return json({ error: "Not found" }, 404);
     } catch (e) {
       if (e instanceof BusyError) {
@@ -257,6 +259,7 @@ export default {
       return json({ error: "Something went wrong. Please try again." }, 500);
     }
     if (url.pathname === "/white-paper" || url.pathname === "/demo/whitepaper") return whitePaperPage(request, env, url);
+    if (url.pathname === "/pitch" || url.pathname === "/pitch/") return pitchPage(request, env, url);
     return env.ASSETS.fetch(request);
   },
 };

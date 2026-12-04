@@ -1,0 +1,25 @@
+/* /pitch: passcode card, then the deck */
+.pi { color: var(--ink); font-family: var(--body); min-height: 100svh; display: flex; flex-direction: column; }
+.pi > .page { width: 100%; box-sizing: border-box; }
+.pi-main { flex: 1; display: grid; place-items: center; padding: 24px clamp(16px, 4vw, 40px) 60px; }
+.pi-card { width: min(520px, 100%) !important; display: flex; flex-direction: column; align-items: center; }
+.pi-card h1 { margin: 16px 0 0 !important; }
+.pi-card p { margin: 12px 0 0 !important; }
+.pi-input { margin-top: 20px; width: 100%; max-width: 280px; height: 52px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--bg) 55%, var(--card)); color: var(--ink); font: 600 20px var(--body); text-align: center; letter-spacing: .3em; }
+.pi-input:focus { outline: none; border-color: #14F195; }
+.pi-btn { display: inline-flex !important; align-items: center; justify-content: center; margin: 14px 0 0 !important; text-decoration: none; padding: 0 26px !important; height: 50px; border: 0; cursor: pointer; }
+.pi-btn:disabled { opacity: .6; cursor: default; }
+.pi-err { min-height: 1.4em; color: #ff8a8a !important; font-size: 14px !important; }
+.pi-open { display: flex; flex-direction: column; align-items: stretch; gap: 14px; max-width: 1344px; width: 100%; margin: 0 auto; box-sizing: border-box; padding-top: 8px; padding-bottom: 24px; }
+.pi-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.pi-head h1 { margin: 0; display: inline-block; font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.5vw, 52px); line-height: 1.1; }
+.pi-head .pi-btn { margin: 0 !important; }
+.pi-frame { flex: 1; width: 100%; min-height: 70vh; border: 1.5px solid var(--line); border-radius: 16px; background: #0c0b16; }
+.pi-mobile { display: none; }
+@media (max-width: 760px) {
+  .pi-frame { display: none; }
+  .pi-head .pi-btn { display: none !important; }
+  .pi-mobile { display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 12px; background: linear-gradient(90deg, #9945FF, #14F195); color: #0c0b16; font-weight: 800; text-decoration: none; }
+}
+@media (min-width: 761px) { .pi { height: 100svh; overflow: hidden; } .pi-frame { min-height: 0; } }
+.pi-card .pi-btn, .pi-card .pi-input { align-self: center; margin-left: auto !important; margin-right: auto !important; }
