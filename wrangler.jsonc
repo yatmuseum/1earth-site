@@ -1,76 +1,38 @@
 {
-	// How Cloudflare runs 1-Earth: the website files in ./dist, plus the server
-	// code in worker/ for anything under /api/.
-	"name": "1earth-site",
-	"main": "worker/index.js",
-	"compatibility_date": "2026-10-01",
-	"compatibility_flags": [
-		"nodejs_compat"
-	],
-	// Keep request logs on, so errors can be looked up in the Cloudflare dashboard.
-	"observability": {
-		"enabled": true
-	},
-	"assets": {
-		"directory": "./dist",
-		"binding": "ASSETS",
-		"not_found_handling": "single-page-application",
-		"run_worker_first": [
-			"/api/*",
-			"/white-paper",
-			"/demo/whitepaper",
-			"/pitch",
-			"/pitch/"
-		]
-	},
-	"durable_objects": {
-		"bindings": [
-			{
-				"name": "MINT_GATE",
-				"class_name": "MintGate"
-			}
-		]
-	},
-	"migrations": [
-		{
-			"tag": "v1",
-			"new_sqlite_classes": [
-				"MintGate"
-			]
-		}
-	],
-	// Pitch page: at most 10 passcode tries per minute from each visitor.
-	"ratelimits": [
-		{
-			"name": "PITCH_LIMITER",
-			"namespace_id": "1011",
-			"simple": {
-				"limit": 10,
-				"period": 60
-			}
-		}
-	],
-	// Public mint settings. Currently: PRE-LAUNCH display (devnet, not live).
-	// Secrets (HELIUS_API_KEY, MINTER_SECRET_KEY) are set in the Cloudflare dashboard, never here.
-	"vars": {
-		"NETWORK": "mainnet-beta",
-		"MINT_LIVE": "true",
-		"OPENS_AT": "2026-11-11T16:11:00Z",
-		"PRICE_USDC": "20",
-		"SUPPLY": "1000",
-		"COLLECTION": "97YiBMmoNDJrvqnCjjrwsbxR9bZxmdtrGNZtaW6dtR9C",
-		"MERKLE_TREE": "5iKHqbXUpcyPotT3sAfLeRnajircS5FiZLrKSsYoByWE",
-		"TREASURY": "HvPMmCHju5niMUKkGhJNruY8fGbzHT1caELqSjefSBeM",
-		"USDC_MINT": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-		"METADATA_URI": "https://1-earth.io/f.json",
-		"BLOCKED_COUNTRIES": "CR,IR,KP,CU,SY",
-		"ALLOWLIST": "",
-		"LOOKUP_TABLE": "93aGA513oEjmxnkcwFvsqevMsMNUAS4GsPkBjqRzqpoL"
-	},
-	"kv_namespaces": [
-		{
-			"binding": "PITCH",
-			"id": "750b2df4b0934b2a8dd8062617cba56c"
-		}
-	]
+  // How Cloudflare runs 1-Earth: the website files in ./dist, plus the server
+  // code in worker/ for anything under /api/.
+  "name": "1earth-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Keep request logs on, so errors can be looked up in the Cloudflare dashboard.
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/white-paper", "/demo/whitepaper"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "MINT_GATE", "class_name": "MintGate" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MintGate"] }],
+
+  // Public mint settings. Currently: PRE-LAUNCH display (devnet, not live).
+  // Secrets (HELIUS_API_KEY, MINTER_SECRET_KEY) are set in the Cloudflare dashboard, never here.
+  "vars": {
+    "NETWORK": "mainnet-beta",
+    "MINT_LIVE": "true",
+    "OPENS_AT": "2026-11-11T16:11:00Z",
+    "PRICE_USDC": "20",
+    "SUPPLY": "1000",
+    "COLLECTION": "97YiBMmoNDJrvqnCjjrwsbxR9bZxmdtrGNZtaW6dtR9C",
+    "MERKLE_TREE": "5iKHqbXUpcyPotT3sAfLeRnajircS5FiZLrKSsYoByWE",
+    "TREASURY": "HvPMmCHju5niMUKkGhJNruY8fGbzHT1caELqSjefSBeM",
+    "USDC_MINT": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "METADATA_URI": "https://1-earth.io/f.json",
+    "BLOCKED_COUNTRIES": "CR,IR,KP,CU,SY",
+    "ALLOWLIST": "",
+    "LOOKUP_TABLE": "93aGA513oEjmxnkcwFvsqevMsMNUAS4GsPkBjqRzqpoL"
+  }
 }

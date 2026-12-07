@@ -9,12 +9,12 @@ const USE_STATS = [
 ];
 // Participants: XP for each Frame mint (250,000,000 in total).
 const PART_STATS = [
-  ["Gold Frame", "20,000,000 XP", "1,000 Frames · 20,000 XP each"],
+  ["Gold Frame", "25,000,000 XP", "1,000 Frames · 25,000 XP each"],
   ["Silver Frame", "100,000,000 XP", "Details coming soon"],
   ["Bronze Frame", "100,000,000 XP", "Details coming soon"],
-  ["Surprise", "30,000,000 XP", "Details coming soon"],
+  ["Surprise", "25,000,000 XP", "Details coming soon"],
 ];
-const PART_ROWS = [["Gold Frame", "20,000,000", "1,000", "20,000"], ["Silver Frame", "100,000,000", "Soon", "Soon"], ["Bronze Frame", "100,000,000", "Soon", "Soon"], ["Surprise", "30,000,000", "Soon", "Soon"]];
+const PART_ROWS = [["Gold Frame", "25,000,000", "1,000", "25,000"], ["Silver Frame", "100,000,000", "Soon", "Soon"], ["Bronze Frame", "100,000,000", "Soon", "Soon"], ["Surprise", "25,000,000", "Soon", "Soon"]];
 const WEEKS = [["10,000", "1,000"], ["100,000", "100"], ["1,000,000", "10"]];
 
 export default function XP() {
