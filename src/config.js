@@ -8,7 +8,7 @@ export const MINT = {
   oddsLabel: "1 in 1,000",
   opensAt: new Date("2026-11-11T16:11:00Z"),
   opensLabel: "November 11th @ 11:11 AM EST",
-  drawingLabel: "December 11th @ 11:11 AM EST",
+  drawingLabel: "December 19th @ 4:11 PM UTC",
   // Per-wallet limits by phase, counted from the moment the mint opens.
   phases: [
     { hours: Infinity, max: 50 }, // max 50 per wallet

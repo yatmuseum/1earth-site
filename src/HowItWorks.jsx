@@ -63,7 +63,7 @@ const Cycle = () => (
 
 const STEPS = [
   [Coin, "Enter", <><b>10 USDC</b> on <b>Solana</b>. Each entry mints a compressed, soulbound token, and its <b>edition number is your ticket number</b>.</>, "soulbound entry"],
-  [Clock, "Draw", <>Every <b>Saturday at 15:11 UTC</b>, the contract gets verifiable randomness from ORAO VRF and picks the winners on-chain. Anyone can check the result.</>, "ORAO VRF"],
+  [Clock, "Draw", <>Every <b>Saturday at 4:11 PM UTC</b>, the contract gets verifiable randomness from ORAO VRF and picks the winners on-chain. Anyone can check the result.</>, "ORAO VRF"],
   [Wallet, "Payout", <>Prizes go <b>straight to the winners’ wallets</b>, automatically. No claims process, no forms, no middleman.</>, "sent automatically"],
   [Cycle, "Repeat", <>The draw <b>resets every week</b> and runs indefinitely.</>, "runs indefinitely"],
 ];
