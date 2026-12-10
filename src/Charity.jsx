@@ -13,7 +13,7 @@ export default function Charity() {
         <div className="tc-card">
           <span className="tc-badge">Coming soon</span>
           <h1 className="rp-grad">Charity</h1>
-          <p>100% of advertising and sponsorship revenue goes to charity, with donations made on-chain so anyone can verify them. Our charity partners and donation records will be shared here.</p>
+          <p>Sponsors donate directly to charity wallets, with every donation made on-chain so anyone can verify it. 1-Earth never receives or holds the funds. Our charity partners and donation records will be shared here.</p>
         </div>
       </main>
     </div>
