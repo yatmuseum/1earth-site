@@ -29,7 +29,7 @@ const STEPS = [
     <>Each entry is minted to your wallet as a soulbound token. Its <b>edition number is your ticket number</b>.</>,
   ]],
   ["Wait for the draw", [
-    <>The draw happens every <b>Saturday at 15:11 UTC</b>.</>,
+    <>The draw happens every <b>Saturday at 4:11 PM UTC</b>.</>,
     <>Winners are picked on-chain with verifiable randomness from ORAO VRF.</>,
     <>Entries close before the draw. Anything minted after goes into next week’s.</>,
   ]],

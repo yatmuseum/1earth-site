@@ -1,4 +1,4 @@
-// Shows the connected wallet's XP: 25,000 XP per Gold Frame it holds (counted by the mint server).
+// Shows the connected wallet's XP: 20,000 XP per Gold Frame it holds (counted by the mint server).
 // Hidden until a wallet is connected. Refreshes after a mint.
 import { useEffect, useState } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
@@ -24,7 +24,7 @@ export default function XpPill() {
 
   if (!owner || xp === null) return null;
   return (
-    <span className="xp-pill" title="25,000 XP per Gold Frame. XP is a non-transferable loyalty point with no cash value.">
+    <span className="xp-pill" title="20,000 XP per Gold Frame. XP is a non-transferable loyalty point with no cash value.">
       {xp.toLocaleString("en-US")} <small>XP</small>
     </span>
   );
