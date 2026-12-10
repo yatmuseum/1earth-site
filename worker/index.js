@@ -1,6 +1,5 @@
 ﻿// 1-Earth server code (runs on Cloudflare).
 // /api/... requests are handled here; everything else is the website.
-import { pitchApi, pitchPage } from "./pitch.js";
 import { PublicKey } from "@solana/web3.js";
 import { MintGate } from "./gate.js";
 import { BusyError, buildMintTransactions, expectedFor, latestBlockhash, mintedSoFar, minterSecret, ownedBy, entriesOf, usdcBalance, rpcUrl } from "./solana.js";
@@ -196,9 +195,9 @@ const RPC_ALLOWED = new Set([
   "sendTransaction", "getSignatureStatuses", "getBlockHeight", "getLatestBlockhash",
 ]);
 
-// XP shown on the site: 20,000 XP per Gold Frame held by the wallet. Read-only; it only counts
+// XP shown on the site: 25,000 XP per Gold Frame held by the wallet. Read-only; it only counts
 // the wallet's Gold Frames in the collection (cached ~20 s by ownedBy). XP has no cash value.
-const XP_PER_FRAME = 20000;
+const XP_PER_FRAME = 25000;
 async function xpFor(request, env) {
   const owner = new URL(request.url).searchParams.get("owner") || "";
   try { new PublicKey(owner); } catch { return json({ error: "Invalid wallet address" }, 400); }
@@ -249,7 +248,6 @@ export default {
       if (url.pathname === "/api/rpc") return await rpcRelay(request, env);
       if (url.pathname === "/api/cosign") return await cosign(request, env);
       if (url.pathname === "/api/next") return await nextTx(request, env);
-      if (url.pathname.startsWith("/api/pitch/")) return await pitchApi(request, env, url);
       if (url.pathname.startsWith("/api/")) return json({ error: "Not found" }, 404);
     } catch (e) {
       if (e instanceof BusyError) {
@@ -259,7 +257,6 @@ export default {
       return json({ error: "Something went wrong. Please try again." }, 500);
     }
     if (url.pathname === "/white-paper" || url.pathname === "/demo/whitepaper") return whitePaperPage(request, env, url);
-    if (url.pathname === "/pitch" || url.pathname === "/pitch/") return pitchPage(request, env, url);
     return env.ASSETS.fetch(request);
   },
 };

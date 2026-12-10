@@ -11,16 +11,12 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/white-paper", "/demo/whitepaper", "/pitch", "/pitch/"]
+    "run_worker_first": ["/api/*", "/white-paper", "/demo/whitepaper"]
   },
   "durable_objects": {
     "bindings": [{ "name": "MINT_GATE", "class_name": "MintGate" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MintGate"] }],
-  // Pitch page: at most 10 passcode tries per minute from each visitor.
-  "ratelimits": [{ "name": "PITCH_LIMITER", "namespace_id": "1011", "simple": { "limit": 10, "period": 60 } }],
-  // Pitch deck PDF storage (the PDF itself is never in GitHub).
-  "kv_namespaces": [{ "binding": "PITCH", "id": "750b2df4b0934b2a8dd8062617cba56c" }],
 
   // Public mint settings. Currently: PRE-LAUNCH display (devnet, not live).
   // Secrets (HELIUS_API_KEY, MINTER_SECRET_KEY) are set in the Cloudflare dashboard, never here.

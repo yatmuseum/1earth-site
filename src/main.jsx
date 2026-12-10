@@ -16,9 +16,6 @@ import HowItWorks from "./HowItWorks.jsx";
 import HowToPlay from "./HowToPlay.jsx";
 import Terms from "./Terms.jsx";
 import WhitePaper from "./WhitePaper.jsx";
-import Charity from "./Charity.jsx";
-import Pitch from "./Pitch.jsx";
-import "./pi.css";
 import "./wp.css";
 import XP from "./XP.jsx";
 import "./xp.css";
@@ -46,8 +43,6 @@ const isHW = /^\/demo\/how-it-works\/?$/i.test(path);
 const isHP = /^\/demo\/how-to-play\/?$/i.test(path);
 const isTC = /^\/demo\/terms\/?$/i.test(path);
 const isWP = /^\/(demo\/whitepaper|white-paper)\/?$/i.test(path);
-const isCH = /^\/demo\/charity\/?$/i.test(path);
-const isPI = /^\/pitch\/?$/i.test(path);
 const isXP = /^\/demo\/xp\/?$/i.test(path);
 
 ReactDOM.createRoot(document.getElementById("root")).render(
@@ -74,10 +69,6 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       <Terms />
     ) : isWP ? (
       <WhitePaper />
-    ) : isCH ? (
-      <Charity />
-    ) : isPI ? (
-      <Pitch />
     ) : isXP ? (
       <XP />
     ) : (
