@@ -15,7 +15,7 @@ export default function WhitePaper() {
   return (
     <div className="wp">
       <div className="page"><header className="topbar">
-        <div className="site-brand"><a href="/" className="brand"><img src="/globe.webp" alt="" width="46" height="46" /><span>1-Earth</span></a><span className="rp-preview">Draft · November 2026</span></div>
+        <div className="site-brand"><a href="/" className="brand"><img src="/globe.webp" alt="" width="46" height="46" /><span>1-Earth</span></a></div>
         <a href="/demo" className="rp-back">← Back to demo</a>
       </header></div>
 
