@@ -131,8 +131,8 @@ export default function App() {
           </nav>
           <p className="legal">
             <strong>Important:</strong> For informational purposes only. Not an offer to sell, or a
-            solicitation of an offer to buy, any security or investment. 1-Earth is a protocol based
-            in Costa Rica. Soulbound tokens are non-transferable entries with no expectation of
+            solicitation of an offer to buy, any security or investment. 1-Earth is a protocol built
+            on Solana. Soulbound tokens are non-transferable entries with no expectation of
             profit, resale or redemption value. Odds: 1 winning entry out of 1,000 (1 in 1,000).
             The drawing takes place {MINT.drawingLabel} using ORAO VRF (verifiable on-chain
             randomness), with results posted on X along with a link to verify them on-chain. If all 1,000 entries are not sold by then, the drawing
